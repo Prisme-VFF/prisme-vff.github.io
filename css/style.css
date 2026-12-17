@@ -1,0 +1,995 @@
+/* PRISME VFF – Martinique
+   Feuille de style principale.
+   Les adaptations aux petits écrans sont regroupées en fin de fichier. */
+
+/* 1. Palette graphique — couleurs communes à toutes les pages */
+
+:root {
+    --violet: #35134F;
+    --fuchsia: #D60968;
+    --turquoise: #008CA8;
+    --orange: #F99C19;
+    --fond-clair: #F7F4FA;
+    --texte: #29252E;
+    --blanc: #FFFFFF;
+    --violet-clair: #EDE5F3;
+    --violet-survol: #DCCCE8;
+    --violet-separateur: #D5C6E0;
+    --rose-poudre: #FBEFF5;
+    --turquoise-pastel: #EAF6F7;
+    --orange-pastel: #FFF5E7;
+    --turquoise-fonce: #00778D;
+    --orange-fonce: #A45A0B;
+}
+
+/* 2. Structure générale du site */
+
+html {
+    background-color: var(--fond-clair);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--blanc);
+    color: var(--texte);
+    margin: 0 auto;
+    padding: 0;
+    line-height: 1.6;
+    max-width: 1200px;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    color: var(--violet);
+}
+
+.site-main {
+    padding: 0;
+    flex: none;
+    background-color: var(--blanc);
+}
+
+/* 3. En-tête et navigation */
+
+.site-header {
+    padding: 12px 30px;
+    border-bottom: 2px solid var(--violet);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background-color: var(--blanc);
+}
+
+.logo-link {
+    flex-shrink: 0;
+    display: block;
+}
+
+.site-logo {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.main-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-item {
+    position: relative;
+}
+
+.main-menu a,
+.main-menu summary {
+    color: var(--violet);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.main-menu a:hover,
+.main-menu summary:hover {
+    text-decoration: underline;
+}
+
+.menu-help > a {
+    color: var(--fuchsia);
+}
+
+.submenu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 210px;
+    background-color: var(--violet-clair);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(53, 19, 79, 0.10);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.submenu a {
+    display: block;
+    padding: 12px 16px;
+    font-weight: 400;
+}
+
+.submenu li + li {
+    border-top: 1px solid var(--violet-separateur);
+}
+
+.submenu a:hover {
+    background-color: var(--violet-survol);
+}
+
+.site-nav a:focus-visible,
+.site-nav summary:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 4px;
+}
+
+/* 4. Bandeau introductif */
+
+.home-intro {
+    background: linear-gradient(
+        to right,
+        var(--violet-clair),
+        var(--rose-poudre)
+    );
+    text-align: center;
+    padding: 22px 30px;
+    color: var(--violet);
+}
+
+.home-intro h1 {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.intro-separator {
+    width: 75px;
+    height: 2px;
+    background-color: var(--fuchsia);
+    margin: 12px auto;
+}
+
+.home-intro p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.home-intro p span {
+    display: block;
+}
+
+/* 5. Sections de la page d’accueil */
+
+.home-understand,
+.home-help,
+.home-association {
+    padding: 30px 40px;
+}
+
+.home-understand h2,
+.home-help h2,
+.home-association h2 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    color: var(--violet);
+}
+
+/* 6. Comprendre les violences */
+
+.understand-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.topic-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--texte);
+    transition: transform 0.2s;
+}
+
+.topic-card:hover {
+    transform: translateY(-3px);
+}
+
+.topic-card h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.topic-card p {
+    font-size: 15px;
+    margin: 0 0 16px;
+}
+
+.topic-card span {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.topic-turquoise {
+    background-color: var(--turquoise-pastel);
+}
+
+.topic-turquoise h3,
+.topic-turquoise span {
+    color: var(--turquoise-fonce);
+}
+
+.topic-orange {
+    background-color: var(--orange-pastel);
+}
+
+.topic-orange h3,
+.topic-orange span {
+    color: var(--orange-fonce);
+}
+
+.topic-violet {
+    background-color: var(--fond-clair);
+}
+
+.topic-violet h3,
+.topic-violet span {
+    color: var(--violet);
+}
+
+/* 7. Trouver de l’aide */
+
+.home-help {
+    background-color: var(--rose-poudre);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.home-help h2 {
+    color: var(--fuchsia);
+}
+
+.home-help p {
+    margin: 6px 0;
+}
+
+.help-button {
+    display: inline-block;
+    background-color: var(--fuchsia);
+    color: var(--blanc);
+    padding: 10px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+.help-button:hover {
+    background-color: #B50957;
+}
+
+.help-icon {
+    width: 90px;
+    flex-shrink: 0;
+    color: var(--fuchsia);
+    margin-right: 35px;
+}
+
+/* 8. Découvrir PRISME VFF */
+
+.home-association {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 22px 40px;
+}
+
+.section-text {
+    flex: 1;
+}
+
+.prisme-decoration {
+    width: 240px;
+    height: auto;
+    margin-right: 25px;
+    max-width: 30%;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.association-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.association-links a {
+    color: var(--violet);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.association-links a:hover {
+    text-decoration: underline;
+}
+
+.topic-card:focus-visible,
+.help-button:focus-visible,
+.association-links a:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 4px;
+}
+
+.home-help .help-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-help .help-title .help-icon {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* 9. Pied de page */
+
+.site-footer {
+    background-color: var(--violet);
+    color: var(--blanc);
+    padding: 25px;
+    text-align: center;
+}
+
+/* Adaptation : (max-width: 900px) */
+@media (max-width: 900px) {
+    .site-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .main-menu {
+        justify-content: center;
+    }
+
+}
+
+/* Adaptation : (max-width: 700px) */
+@media (max-width: 700px) {
+    .home-understand,
+    .home-help,
+    .home-association {
+        padding: 25px 20px;
+    }
+
+    .understand-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .home-help,
+    .home-association {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .help-icon {
+        width: 65px;
+        margin: 0;
+        align-self: flex-end;
+    }
+
+    .prisme-decoration {
+        align-self: flex-end;
+    }
+
+    .association-links {
+        gap: 15px;
+    }
+
+    .home-association {
+        padding: 22px 20px;
+    }
+
+    .prisme-decoration {
+        width: 160px;
+        max-width: 50%;
+    }
+
+}
+
+/* Adaptation : (max-width: 600px) */
+@media (max-width: 600px) {
+    .site-logo {
+        width: 160px;
+    }
+
+    .main-menu {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .submenu {
+        position: static;
+        margin-top: 10px;
+        box-shadow: none;
+    }
+
+    .site-header {
+        padding: 12px 16px;
+    }
+
+    .home-intro {
+        padding: 20px 16px;
+    }
+
+    .home-intro h1 {
+        font-size: 22px;
+    }
+
+    .home-intro p {
+        font-size: 15px;
+    }
+
+}
+
+
+/* 10. Navigation mobile — sans modification de l'en-tête ordinateur */
+.mobile-menu-toggle,
+.mobile-help {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .site-header.mobile-menu-ready {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 16px;
+        padding: 12px 20px;
+    }
+    .mobile-menu-ready .site-logo {
+        width: 140px;
+    }
+    .mobile-menu-ready .mobile-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        border: 0;
+        background: transparent;
+        color: var(--violet);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+    }
+    .mobile-menu-ready .mobile-help {
+        display: block;
+        grid-column: 1 / -1;
+        text-align: center;
+        color: var(--fuchsia);
+        font-weight: 700;
+        text-decoration: none;
+        padding: 8px;
+        min-height: 44px;
+    }
+    .mobile-menu-ready .site-nav {
+        display: none;
+        grid-column: 1 / -1;
+    }
+    .mobile-menu-ready.menu-open .site-nav {
+        display: block;
+    }
+    .mobile-menu-ready .main-menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--fond-clair);
+        padding: 8px 16px;
+    }
+    .mobile-menu-ready .main-menu > li + li {
+        border-top: 1px solid var(--violet-separateur);
+    }
+    .mobile-menu-ready .main-menu > li > a,
+    .mobile-menu-ready .main-menu summary {
+        display: block;
+        padding: 12px 0;
+    }
+    .mobile-menu-ready .main-menu .menu-help {
+        display: none;
+    }
+    .mobile-menu-ready .submenu {
+        position: static;
+        min-width: 0;
+        margin: 0 0 8px;
+        box-shadow: none;
+    }
+    .mobile-menu-toggle:focus-visible,
+    .mobile-help:focus-visible {
+        outline: 2px solid var(--violet);
+        outline-offset: 3px;
+    }
+}
+
+/* Bandeau introductif : équilibre des lignes sur smartphone */
+@media (max-width: 600px) {
+    .home-intro h1 {
+        font-size: 20px;
+        text-wrap: balance;
+    }
+    .home-intro p span {
+        text-wrap: balance;
+    }
+}
+
+/* 11. Accueil compact sur smartphone — contenu partagé avec le bureau */
+.panel-content[hidden] { display: none; }
+@media (max-width: 700px) {
+    .is-home.home-accordion-ready .site-header.mobile-menu-ready {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 16px;
+        gap: 0;
+    }
+    .is-home.home-accordion-ready .site-header .mobile-menu-toggle,
+    .is-home.home-accordion-ready .site-header .mobile-help,
+    .is-home.home-accordion-ready .site-header .site-nav { display: none; }
+    .is-home.home-accordion-ready .site-logo { width: 140px; }
+    .is-home .home-intro { padding: 15px 14px; }
+    .is-home .home-intro h1 { font-size: 20px; text-wrap: balance; }
+    .is-home .home-intro p { font-size: 14px; line-height: 1.45; }
+    .is-home .home-intro p span { text-wrap: pretty; }
+    .is-home .intro-separator { margin: 9px auto; }
+    .home-accordion-ready .home-panel {
+        display: block;
+        margin: 12px 16px;
+        padding: 0;
+        border-radius: 6px;
+    }
+    .home-accordion-ready .home-understand { background: var(--turquoise-pastel); }
+    .home-accordion-ready .home-association { background: var(--fond-clair); }
+    .home-accordion-ready .home-panel h2 { display: block; margin: 0; font-size: 17px; }
+    .home-accordion-ready .home-understand h2 { color: var(--turquoise-fonce); }
+    .panel-toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 56px;
+        padding: 14px 16px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+    .panel-toggle::after {
+        content: '';
+        width: 9px;
+        height: 9px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    .panel-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
+    .panel-toggle:focus-visible { outline: 2px solid var(--violet); outline-offset: -3px; }
+    .home-accordion-ready .panel-content { padding: 0 16px 14px; }
+    .home-accordion-ready .panel-content > p:first-child { margin-top: 0; }
+    .home-accordion-ready .understand-grid { margin-top: 12px; }
+    .home-accordion-ready .topic-card { background: var(--blanc); padding: 14px; }
+    .home-accordion-ready .home-help .help-button { margin: 0 16px 14px; }
+    .home-accordion-ready .home-help .help-title .help-icon { width: 25px; height: 25px; }
+    .home-accordion-ready .home-association .prisme-decoration { display: block; margin: 0 16px 14px auto; }
+
+    .home-accordion-ready .site-footer { padding: 12px; font-size: 13px; }
+}
+/* Centrage du bouton d'aide sur smartphone */
+
+@media (max-width: 700px) {
+    .home-accordion-ready .home-help .help-button {
+        display: table;
+        margin: 0 auto 14px;
+        text-align: center;
+    }
+}
+
+/* 12. Cartes de présentation de l'association */
+.association-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+.association-violet { background-color: var(--violet-clair); }
+.association-violet h3, .association-violet span { color: var(--violet); }
+.association-rose { background-color: var(--rose-poudre); }
+.association-rose h3, .association-rose span { color: #B60958; }
+.home-association .section-text { min-width: 0; }
+@media (max-width: 700px) {
+    .association-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .home-accordion-ready .association-grid .association-violet { background: var(--violet-clair); }
+    .home-accordion-ready .association-grid .association-rose { background: var(--rose-poudre); }
+}
+
+/* 13. Motif prismatique dans le titre sur smartphone */
+@media (max-width: 700px) {
+    .home-accordion-ready .home-association .association-title .prisme-decoration {
+        display: block;
+        width: 75px;
+        max-width: 24%;
+        height: auto;
+        margin: 0 0 0 auto;
+        align-self: center;
+        flex-shrink: 0;
+    }
+    .home-accordion-ready .association-title .panel-toggle::after {
+        margin-left: 0;
+    }
+}
+
+
+/* 14. Page Qui sommes-nous ? */
+.association-page { font-size: 16px; }
+.association-page h1, .association-page h2, .association-page h3 { color: var(--violet); line-height: 1.35; }
+.association-intro { padding: 28px 40px; background: linear-gradient(to right, var(--violet-clair), var(--rose-poudre)); }
+.association-intro h1 { text-align: center; font-size: 28px; font-weight: 600; margin: 0; }
+.association-intro p { max-width: 1000px; margin: 16px auto 0; }
+.association-accroche { font-weight: 600; color: var(--violet); }
+.association-section { padding: 28px 40px; }
+.association-section h2 { font-size: 23px; font-weight: 600; margin: 0 0 18px; }
+.convictions-grid, .missions-grid, .demarche-grid { display: grid; gap: 18px; }
+.convictions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.conviction-card, .mission-card { border-radius: 6px; padding: 22px; }
+.conviction-card { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.association-page .conviction-card h3, .association-page .mission-card h3 { font-size: 18px; margin: 0; color: inherit; }
+.conviction-0, .mission-2 { background: var(--turquoise-pastel); color: var(--turquoise-fonce); }
+.conviction-1, .mission-3 { background: var(--orange-pastel); color: var(--orange-fonce); }
+.conviction-2, .mission-0 { background: var(--violet-clair); color: var(--violet); }
+.mission-1 { background: var(--rose-poudre); color: #B60958; }
+.association-genese { margin: 0; padding: 0; background: var(--blanc); }
+.genese-introduction { margin: 0 0 18px; }
+.genese-constats { display: grid; gap: 14px; }
+.genese-constat { border-left: 4px solid var(--turquoise); padding: 4px 14px; }
+.genese-constat:nth-child(2) { border-color: var(--orange); }
+.genese-constat:nth-child(3) { border-color: var(--fuchsia); }
+.genese-constat h3 { font-size: 17px; margin: 0; }
+.genese-content[hidden] { display: none; }
+.genese-content p { margin: 12px 0 0; }
+.genese-conclusion { margin: 18px 0 0; color: var(--violet); font-style: italic; }
+.genese-toggle { display: flex; width: 100%; justify-content: flex-end; align-items: center; gap: 10px; cursor: pointer; color: var(--violet); font: inherit; font-size: 14px; font-weight: 600; padding: 4px 2px; margin-top: 4px; min-height: 32px; border: 0; background: transparent; }
+.genese-toggle::after { content: ''; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.genese-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
+.genese-toggle:hover { text-decoration: underline; }
+.genese-toggle:focus-visible { outline: 2px solid var(--violet); }
+.association-convictions, .association-missions, .association-demarche, .association-ouverture { border-top: 1px solid var(--violet-separateur); }
+.missions-grid, .demarche-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mission-card p { margin: 10px 0 0; color: var(--texte); }
+.association-cooperation { text-align: center; font-weight: 600; color: var(--blanc); background: var(--violet); padding: 20px; border-radius: 6px; margin: 0 0 18px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 18px; }
+.association-demarche { background: var(--blanc); }
+.demarche-item { border-left: 4px solid var(--fuchsia); padding: 4px 14px; }
+.demarche-item:nth-child(2), .demarche-item:nth-child(5) { border-color: var(--turquoise); }
+.demarche-item:nth-child(3), .demarche-item:nth-child(6) { border-color: var(--orange); }
+.demarche-item:nth-child(4) { border-color: var(--violet); }
+.demarche-item h3 { font-size: 17px; margin: 0 0 6px; }
+.demarche-item p { margin: 0; }
+.association-ouverture p:last-child { margin-bottom: 0; }
+.association-signature { display: flex; align-items: center; justify-content: center; gap: 24px; background: var(--violet-clair); color: var(--violet); padding: 20px 40px; }
+.association-signature p { font-size: 28px; font-weight: 600; margin: 0; }
+.signature-motif { width: 200px; max-width: 30%; height: auto; }
+.association-icon { display: block; width: 32px; height: 32px; flex-shrink: 0; }
+.mission-card .association-icon { margin-bottom: 10px; }
+@media (max-width: 700px) {
+    .association-intro, .association-section { padding: 22px 18px; }
+    .association-intro h1 { font-size: 23px; }
+    .association-section h2 { font-size: 21px; }
+    .association-page { font-size: 15px; }
+    .convictions-grid, .missions-grid, .demarche-grid { grid-template-columns: 1fr; gap: 12px; }
+    .conviction-card { flex-direction: row; text-align: left; justify-content: flex-start; }
+    .conviction-card, .mission-card { padding: 16px; }
+    .association-genese { padding: 0; margin: 0; }
+    .genese-toggle { min-height: 44px; }
+    .association-cooperation { font-size: 16px; padding: 16px; }
+    .association-signature { padding: 18px; gap: 12px; }
+    .association-signature p { font-size: 21px; line-height: 1.35; }
+    .signature-motif { width: 110px; }
+}
+
+.genese-toggle[hidden] { display: none; }
+/* Justification des textes de présentation */
+.association-intro p,
+.genese-introduction,
+.genese-content p,
+.mission-card p,
+.demarche-item p,
+.association-ouverture p {
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* Confort de lecture sur smartphone */
+@media (max-width: 700px) {
+    .association-intro p,
+    .genese-introduction,
+    .genese-content p,
+    .mission-card p,
+    .demarche-item p,
+    .association-ouverture p {
+        text-align: left;
+    }
+}
+/* 15. En-tête compact et accordéons de présentation sur smartphone */
+.association-panel-toggle[hidden], .association-panel-content[hidden] { display: none; }
+@media (max-width: 900px) {
+    .site-header.mobile-menu-ready { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 12px; padding: 10px 16px; }
+    .mobile-menu-ready .mobile-help { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; font-size: 11px; line-height: 1.2; }
+    .mobile-help-icon { width: 42px; height: 42px; padding: 7px; background: var(--fuchsia); color: white; border-radius: 6px; }
+    .mobile-menu-ready .mobile-menu-toggle { grid-column: 3; grid-row: 1; }
+    .mobile-menu-ready .site-logo { width: 140px; }
+}
+@media (max-width: 700px) {
+    .association-page { hyphens: none; }
+    .association-page p { hyphens: none; }
+    .association-mobile-ready .association-section { margin: 12px 16px; padding: 0; border: 0; border-radius: 6px; background: var(--fond-clair); }
+    .association-mobile-ready .association-convictions { background: var(--turquoise-pastel); color: var(--turquoise-fonce); }
+    .association-mobile-ready .association-missions { background: var(--rose-poudre); color: #B60958; }
+    .association-mobile-ready .association-demarche { background: var(--orange-pastel); color: var(--orange-fonce); }
+    .association-mobile-ready .association-ouverture { background: var(--violet-clair); }
+    .association-mobile-ready .association-panel-heading { margin: 0; font-size: 17px; color: inherit; }
+    .association-mobile-ready .association-desktop-heading { display: none; }
+    .association-panel-toggle:not([hidden]) { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 14px; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+    .association-panel-toggle span { flex: 1; }
+    .association-panel-icon { width: 24px; height: 24px; flex-shrink: 0; }
+    .association-panel-toggle::after { content: ''; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); flex-shrink: 0; }
+    .association-panel-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
+    .association-panel-toggle:focus-visible { outline: 2px solid var(--violet); outline-offset: -3px; }
+    .association-mobile-ready .association-panel-content { padding: 0 12px 12px; color: var(--texte); }
+    .association-mobile-ready .association-genese, .association-mobile-ready .demarche-grid, .association-mobile-ready .association-ouverture .association-panel-content { background: white; border-radius: 4px; padding: 12px; }
+    .association-mobile-ready .association-ouverture .association-panel-content { margin: 0 12px 12px; }
+    .association-mobile-ready .association-ouverture .association-panel-content > p:first-child { margin-top: 0; }
+    .association-mobile-ready .conviction-card { background: white; }
+}
+@media (max-width: 360px) {
+    .mobile-menu-ready .site-logo { width: 115px; }
+    .site-header.mobile-menu-ready { gap: 6px 8px; padding: 8px 10px; }
+}
+/* Page d'accueil : sobriété graphique sur ordinateur */
+@media (min-width: 701px) {
+    .home-help {
+        background-color: var(--blanc);
+        border-top: 1px solid var(--violet-separateur);
+        border-bottom: 1px solid var(--violet-separateur);
+    }
+}
+/* =========================================
+   PAGE NOUS SOUTENIR
+   ========================================= */
+
+.soutien-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.soutien-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 24px;
+    border-radius: 6px;
+}
+
+.soutien-0 {
+    background: var(--violet-clair);
+    color: var(--violet);
+}
+
+.soutien-1 {
+    background: var(--rose-poudre);
+    color: #B60958;
+}
+
+.soutien-2 {
+    background: var(--turquoise-pastel);
+    color: var(--turquoise-fonce);
+}
+
+.soutien-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.soutien-page .soutien-card h2 {
+    font-size: 20px;
+    color: inherit;
+    margin: 0;
+}
+
+.soutien-card p {
+    color: var(--texte);
+    margin: 0;
+}
+
+.soutien-card .soutien-precision {
+    font-size: 14px;
+    font-style: italic;
+    color: inherit;
+}
+
+.soutien-button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: auto;
+    padding: 10px 16px;
+    border-radius: 4px;
+    color: var(--blanc);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.soutien-0 .soutien-button {
+    background: var(--violet);
+}
+
+.soutien-1 .soutien-button {
+    background: #B60958;
+}
+
+.soutien-2 .soutien-button {
+    background: var(--turquoise-fonce);
+}
+
+a.soutien-button:hover {
+    filter: brightness(0.9);
+    color: var(--blanc);
+}
+
+.soutien-inactif {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Adaptation aux smartphones */
+
+@media (max-width: 700px) {
+
+    .soutien-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .soutien-card {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .soutien-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .soutien-page .soutien-card h2 {
+        font-size: 19px;
+    }
+
+    .soutien-button {
+        margin-top: 6px;
+    }
+}
+.soutien-1 {
+    background: var(--orange-pastel);
+    color: #D97706;
+}
+
+.soutien-1 .soutien-icon {
+    color: #D97706;
+}
+
+.soutien-1 .soutien-button {
+    background: #D97706;
+    color: var(--blanc);
+}
+
+.soutien-1 a.soutien-button:hover {
+    color: var(--blanc);
+
+}.soutien-email a {
+    color: var(--turquoise-fonce);
+    font-size: 15px;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}/* Centrage du bouton d'aide sur ordinateur */
+@media (min-width: 701px) {
+    .home-help .section-text {
+        width: 100%;
+    }
+
+    .home-help .help-button {
+        display: table;
+        margin: 16px auto 0;
+        text-align: center;
+    }
+}
+
+/* Documents de référence — carte adhésion */
+.soutien-documents {
+    list-style: none;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--violet-separateur);
+}
+.soutien-documents li + li { margin-top: 6px; }
+.soutien-documents a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--violet);
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 4px 0;
+    text-decoration: underline;
+}
+.soutien-documents a:hover { color: #B60958; }
+.soutien-documents a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.soutien-documents svg { width: 17px; height: 17px; flex-shrink: 0; }
+.soutien-documents svg:last-of-type { width: 13px; height: 13px; }
+.soutien-document-format { font-size: 12px; }
+.soutien-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Bandeau temporaire de préproduction */
+
+.preproduction-banner {
+    background-color: var(--violet-clair);
+    color: var(--violet);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+}
